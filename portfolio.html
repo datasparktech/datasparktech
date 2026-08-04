@@ -69,7 +69,7 @@
   .product-card:hover{ transform:translateY(-6px); box-shadow:0 22px 55px rgba(59,31,135,.18); }
   .product-banner{ position:relative; padding:26px 26px 22px; color:#fff; overflow:hidden; }
   .pb-glucose{ background:linear-gradient(125deg, #0E7C86, #12b3a6 55%, #4fd6c4); }
-  .pb-coreos{ background:linear-gradient(125deg, #3B1F87, #5B2EC9 55%, #00C2D1); }
+  .pb-hrgrove{ background:linear-gradient(125deg, #3B1F87, #5B2EC9 55%, #00C2D1); }
   .product-banner::after{ content:""; position:absolute; right:-40px; top:-40px; width:170px; height:170px; border-radius:50%; background:rgba(255,255,255,.12); }
   .product-banner .pb-row{ position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .product-banner .pb-icon{ width:52px; height:52px; border-radius:15px; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
@@ -84,6 +84,76 @@
   .product-foot{ padding:0 26px 26px; border-top:1px solid var(--paper-line); margin-top:auto; padding-top:18px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
   .product-foot .pf-tech{ font-family:var(--mono); font-size:11px; color:var(--muted); line-height:1.5; flex:1; min-width:150px; }
   .product-foot .btn{ white-space:nowrap; }
+
+  /* ---------- HRGrove interactive showcase ---------- */
+  .hrgrove-showcase{
+    background:var(--ink);
+    background-image:radial-gradient(circle at 15% 8%, rgba(91,46,201,.45), transparent 45%), radial-gradient(circle at 88% 92%, rgba(0,194,209,.28), transparent 45%);
+    padding:80px 0 88px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hg-head{ text-align:center; max-width:640px; margin:0 auto 44px; }
+  .hg-head h2{ font-family:var(--display); font-size:36px; line-height:1.15; margin:10px 0 12px; color:#fff; letter-spacing:-.6px; }
+  .hg-head p{ color:rgba(255,255,255,.68); font-size:16px; margin:0; line-height:1.6; }
+  .hrgrove-showcase .eyebrow{ color:var(--cyan); }
+
+  .hg-stats{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:18px;
+    overflow:hidden;
+    max-width:920px; margin:0 auto 48px;
+  }
+  .hg-stat{ background:rgba(255,255,255,.03); padding:26px 16px; text-align:center; }
+  .hg-stat-num{ display:block; font-family:var(--display); font-size:34px; font-weight:700; color:#fff; letter-spacing:-.5px; background:linear-gradient(100deg, #fff, var(--cyan)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .hg-stat-label{ display:block; font-family:var(--mono); font-size:11px; letter-spacing:.6px; color:rgba(255,255,255,.55); margin-top:6px; }
+  @media (max-width:700px){ .hg-stats{ grid-template-columns:1fr 1fr; } }
+
+  .hg-explorer{ max-width:1000px; margin:0 auto; }
+  .hg-tabs{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:36px; }
+  .hg-tab{
+    font-family:var(--mono); font-size:12px; letter-spacing:.6px;
+    padding:10px 16px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.04);
+    color:rgba(255,255,255,.72);
+    cursor:pointer; transition:all .18s ease;
+  }
+  .hg-tab:hover{ border-color:var(--cyan); color:#fff; background:rgba(0,194,209,.1); }
+  .hg-tab.active{ background:linear-gradient(100deg, var(--violet), var(--cyan)); border-color:transparent; color:#fff; box-shadow:0 8px 22px rgba(91,46,201,.4); }
+
+  .hg-panels{ position:relative; }
+  .hg-panel{ display:none; }
+  .hg-panel.active{ display:block; animation:hgFadeIn .4s ease; }
+  @keyframes hgFadeIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:translateY(0); } }
+  .hg-panel-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+  @media (max-width:860px){ .hg-panel-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .hg-panel-grid{ grid-template-columns:1fr; } }
+
+  .hg-feature{
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:16px;
+    padding:22px 20px;
+    transition:transform .22s ease, background .22s ease, border-color .22s ease;
+  }
+  .hg-feature:hover{ transform:translateY(-4px); background:rgba(255,255,255,.08); border-color:rgba(0,194,209,.4); }
+  .hg-feature .icon-badge{ margin-bottom:14px; }
+  .hg-feature h4{ font-family:var(--display); font-size:15.5px; color:#fff; margin:0 0 8px; letter-spacing:-.2px; }
+  .hg-feature p{ font-size:13px; line-height:1.6; color:rgba(255,255,255,.6); margin:0; }
+
+  .hg-bottom-cta{
+    max-width:1000px; margin:56px auto 0;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:20px;
+    padding:30px 34px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  .hg-bottom-cta-text h3{ font-family:var(--display); font-size:20px; color:#fff; margin:0 0 4px; }
+  .hg-bottom-cta-text p{ font-size:14px; color:rgba(255,255,255,.62); margin:0; }
 </style>
 
 <section class="products-showcase">
@@ -117,26 +187,290 @@
       </div>
 
       <div class="product-card">
-        <div class="product-banner pb-coreos">
+        <div class="product-banner pb-hrgrove">
           <div class="pb-row">
             <div class="pb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
             <span class="pb-status">Free during beta</span>
           </div>
-          <h3>CoreOS&#8209;HR</h3>
-          <p class="pb-tag">AI-powered HR for teams of 1&ndash;50.</p>
+          <h3>HRGrove</h3>
+          <p class="pb-tag">The full HR platform for teams of 1&ndash;50.</p>
         </div>
         <div class="product-body">
-          <p>An all-in-one, AI-powered HR platform that turns a chaotic first week into a one-click, AI-generated onboarding experience &mdash; from the offer letter all the way through a new hire's first 30 days. Purpose-built for small businesses that don't have a dedicated HR team.</p>
+          <p>A complete, AI-powered HR operating system &mdash; hiring, onboarding, performance, time off, benefits, compliance, and a built-in AI HR agent, all in one place. Purpose-built for small businesses that don't have a dedicated HR team, and secured with database-enforced, role-based access down to the individual manager.</p>
           <div class="feature-chips">
-            <span>AI offer letters</span><span>Day 1&ndash;30 checklists</span><span>New-hire portal</span><span>Progress dashboard</span><span>Built for small teams</span>
+            <span>AI HR agent</span><span>Onboarding &amp; offer letters</span><span>Performance &amp; goals</span><span>Recruiting &amp; hiring</span><span>Benefits &amp; compliance</span><span>English &amp; Spanish</span>
           </div>
         </div>
         <div class="product-foot">
-          <span class="pf-tech">AI-powered web app<br>Next.js · deployed on Vercel</span>
-          <a href="https://coreos-hr.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary">Visit site &rarr;</a>
+          <span class="pf-tech">Next.js · Supabase · Vercel<br>Multi-tenant · role-based security</span>
+          <a href="https://hrgrove.com" target="_blank" rel="noopener" class="btn btn-primary">Visit site &rarr;</a>
         </div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<section class="hrgrove-showcase" id="hrgrove-features">
+  <div class="wrap">
+    <div class="hg-head">
+      <span class="eyebrow">HRGROVE, IN DEPTH</span>
+      <h2>One platform. Every HR workflow.</h2>
+      <p>HRGrove replaces the spreadsheet-and-email chaos most small teams run HR on with a single system covering the full employee lifecycle &mdash; explore what's built and shipped below.</p>
+    </div>
+
+    <div class="hg-stats">
+      <div class="hg-stat">
+        <span class="hg-stat-num" data-count="14">0</span>
+        <span class="hg-stat-label">Feature areas</span>
+      </div>
+      <div class="hg-stat">
+        <span class="hg-stat-num" data-count="30">0</span>
+        <span class="hg-stat-label">AI agent tools</span>
+      </div>
+      <div class="hg-stat">
+        <span class="hg-stat-num" data-count="2" data-suffix="">0</span>
+        <span class="hg-stat-label">Languages, EN &amp; ES</span>
+      </div>
+      <div class="hg-stat">
+        <span class="hg-stat-num" data-count="100" data-suffix="%">0</span>
+        <span class="hg-stat-label">Multi-tenant &amp; RLS-secured</span>
+      </div>
+    </div>
+
+    <div class="hg-explorer">
+      <div class="hg-tabs" role="tablist">
+        <button class="hg-tab active" data-hg-tab="core">Core HR</button>
+        <button class="hg-tab" data-hg-tab="time">Time &amp; Attendance</button>
+        <button class="hg-tab" data-hg-tab="performance">Performance &amp; Growth</button>
+        <button class="hg-tab" data-hg-tab="recruiting">Recruiting &amp; Hiring</button>
+        <button class="hg-tab" data-hg-tab="ai">Grove AI Agent</button>
+        <button class="hg-tab" data-hg-tab="benefits">Benefits &amp; Compensation</button>
+        <button class="hg-tab" data-hg-tab="compliance">Compliance &amp; Security</button>
+        <button class="hg-tab" data-hg-tab="analytics">Analytics &amp; Learning</button>
+      </div>
+
+      <div class="hg-panels">
+
+        <div class="hg-panel active" data-hg-panel="core">
+          <div class="hg-panel-grid">
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+              <h4>Employee directory &amp; org chart</h4>
+              <p>Full employee records with an interactive, real-time org chart and headcount planning.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+              <h4>New hire onboarding</h4>
+              <p>AI-generated, day-by-day onboarding checklists from offer letter through a new hire's first 30 days.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l-7-7 7-7"/><path d="M19 12H5"/></svg></div>
+              <h4>Offboarding workflows</h4>
+              <p>Structured exit checklists, exit interviews, and rehire-eligibility tracking on the way out.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></div>
+              <h4>Asset &amp; equipment tracking</h4>
+              <p>Assign and track laptops, badges, and equipment against each employee's profile.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 00-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8L2 22"/><path d="M17.5 15H9"/></svg></div>
+              <h4>Custom fields &amp; role catalog</h4>
+              <p>Admin-configurable fields on every profile, plus a standardized, importable role/title library.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+              <h4>Employee self-service portal</h4>
+              <p>"My Portal" gives every employee their own home for PTO, pay stubs, profile, and documents.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hg-panel" data-hg-panel="time">
+          <div class="hg-panel-grid">
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+              <h4>Time-off requests &amp; approvals</h4>
+              <p>Configurable PTO policy engine with real-time balances, a shared team calendar, and one-click approvals.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01"/></svg></div>
+              <h4>Timesheets &amp; attendance</h4>
+              <p>Digital timesheets, shift scheduling, and geofenced mobile clock-in/out for on-site or field teams.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+              <h4>Approvals &amp; expense management</h4>
+              <p>A single approval digest for managers, plus full expense submission, review, and reimbursement tracking.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hg-panel" data-hg-panel="performance">
+          <div class="hg-panel-grid">
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></div>
+              <h4>Performance reviews &amp; 360s</h4>
+              <p>Structured review cycles with self, manager, and peer 360&deg; feedback &mdash; plus an AI review writer to draft the first pass.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></svg></div>
+              <h4>Goals &amp; OKRs</h4>
+              <p>Company, team, and individual goal tracking tied directly into review cycles and 1-on-1s.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/></svg></div>
+              <h4>1-on-1 meeting scheduler</h4>
+              <p>Recurring 1-on-1s with shared, persistent notes and career-growth tracking over time.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></div>
+              <h4>Retention &amp; attrition analytics</h4>
+              <p>Predictive attrition scoring and cohort-based retention analysis by department, manager, and hire quarter.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hg-panel" data-hg-panel="recruiting">
+          <div class="hg-panel-grid">
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+              <h4>Job board &amp; applicant tracking</h4>
+              <p>Public job postings with a full hiring funnel, interview self-scheduling, and pipeline analytics.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l.8 1.7L17.5 9.5l-1.7.8L15 12l-.8-1.7L12.5 9.5l1.7-.8L15 7z"/><path d="M4 17.5A2.5 2.5 0 016.5 15h11a2.5 2.5 0 010 5h-11A2.5 2.5 0 014 17.5z"/></svg></div>
+              <h4>AI interview scorecards</h4>
+              <p>AI-assisted, structured scorecards that keep interviewer feedback consistent across candidates.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+              <h4>AI-generated offer letters</h4>
+              <p>State-specific, AI-drafted offer letters with in-app e-signature and a full audit trail.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 00-8.49-8.49L5 10.5V19h8.5z"/></svg></div>
+              <h4>Workforce &amp; succession planning</h4>
+              <p>Headcount and scenario planning alongside AI-assisted succession planning and contract analysis.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hg-panel" data-hg-panel="ai">
+          <div class="hg-panel-grid">
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+              <h4>Grove, the AI HR agent</h4>
+              <p>A floating AI assistant on every page with 30+ tools &mdash; employees and admins can just ask, in plain English or Spanish.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+              <h4>Proactive alerts &amp; weekly digest</h4>
+              <p>Grove watches the business and proactively surfaces what needs attention, plus an AI-written weekly HR digest.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
+              <h4>Policy Q&amp;A</h4>
+              <p>Employees can ask Grove about company policy and get an answer grounded in your actual, current policy docs.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+              <h4>Fast &amp; efficient by design</h4>
+              <p>A response cache and lightweight template bypass keep common questions fast without a round-trip to the LLM every time.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hg-panel" data-hg-panel="benefits">
+          <div class="hg-panel-grid">
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.42 4.58a5.4 5.4 0 00-7.65 0l-.77.78-.77-.78a5.4 5.4 0 00-7.65 7.65l.77.78L12 20.75l7.65-7.74.77-.78a5.4 5.4 0 000-7.65z"/></svg></div>
+              <h4>Benefits &amp; open enrollment</h4>
+              <p>Plan management and a self-service open-enrollment portal for employees to choose and manage elections.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+              <h4>Compensation tracking &amp; bands</h4>
+              <p>Comp history, structured pay bands, equity grants, and market benchmarking to keep offers competitive.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+              <h4>Total compensation statements</h4>
+              <p>A clean, downloadable PDF that shows employees the full value of their pay, benefits, and equity.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hg-panel" data-hg-panel="compliance">
+          <div class="hg-panel-grid">
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.6 0 3.1.42 4.4 1.15"/></svg></div>
+              <h4>I-9 / W-4 &amp; compliance nudges</h4>
+              <p>Pre-filled government forms and a live compliance dashboard flagging expiring documents and policy gaps.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+              <h4>MFA &amp; role-based security</h4>
+              <p>Multi-factor authentication plus manager access that's enforced in the database itself, not just hidden in the UI &mdash; managers only ever see their own direct reports' data, and access revokes automatically the moment a role changes.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></div>
+              <h4>Multi-tenant data isolation</h4>
+              <p>Every company's data is isolated end-to-end with Postgres row-level security &mdash; there's no shared-access path between tenants.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+              <h4>Full audit log &amp; GDPR tools</h4>
+              <p>Every HR action logged with user, timestamp, and before/after data, plus built-in data-deletion request handling.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+              <h4>Anonymous reporting channel</h4>
+              <p>A confidential channel for employees to raise concerns directly, outside their reporting line.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6 6-6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+              <h4>English &amp; Spanish, throughout</h4>
+              <p>The full app &mdash; every admin and employee page &mdash; is translated into Spanish as a per-person account setting, with more languages on the roadmap.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hg-panel" data-hg-panel="analytics">
+          <div class="hg-panel-grid">
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></div>
+              <h4>Executive KPI dashboard</h4>
+              <p>A CEO/CFO view of fully-loaded headcount cost, turnover cost, and a weighted productivity index.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+              <h4>Custom report builder</h4>
+              <p>Pick a data source, fields, and filters, then run, export, and save reports for reuse across the team.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div>
+              <h4>Skills, certifications &amp; LMS</h4>
+              <p>A skills library with gap analysis, certification expiry alerts, and admin-authored, server-graded training quizzes.</p>
+            </div>
+            <div class="hg-feature">
+              <div class="icon-badge sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+              <h4>Pulse surveys &amp; eNPS</h4>
+              <p>Recurring engagement surveys, an eNPS tracker, peer recognition, and company-wide announcements.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="hg-bottom-cta">
+      <div class="hg-bottom-cta-text">
+        <h3>See it running live.</h3>
+        <p>HRGrove is live and free during beta &mdash; explore the real product yourself.</p>
+      </div>
+      <a href="https://hrgrove.com" target="_blank" rel="noopener" class="btn btn-primary">Open HRGrove &rarr;</a>
     </div>
   </div>
 </section>
@@ -284,5 +618,59 @@
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
+<script>
+  // ---------- HRGrove feature tabs ----------
+  (function(){
+    var tabs = document.querySelectorAll('.hg-tab');
+    if(!tabs.length) return;
+    tabs.forEach(function(tab){
+      tab.addEventListener('click', function(){
+        var target = tab.getAttribute('data-hg-tab');
+        document.querySelectorAll('.hg-tab').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.hg-panel').forEach(function(p){ p.classList.remove('active'); });
+        tab.classList.add('active');
+        var panel = document.querySelector('.hg-panel[data-hg-panel="' + target + '"]');
+        if(panel) panel.classList.add('active');
+      });
+    });
+  })();
+
+  // ---------- HRGrove stat counters (animate once, when scrolled into view) ----------
+  (function(){
+    var nums = document.querySelectorAll('.hg-stat-num');
+    if(!nums.length) return;
+
+    function animateCount(el){
+      var target = parseFloat(el.getAttribute('data-count'));
+      var suffix = el.getAttribute('data-suffix') || '';
+      var duration = 1100;
+      var start = null;
+      function step(ts){
+        if(!start) start = ts;
+        var progress = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        var value = Math.round(target * eased);
+        el.textContent = value + suffix;
+        if(progress < 1){ requestAnimationFrame(step); }
+        else { el.textContent = target + suffix; }
+      }
+      requestAnimationFrame(step);
+    }
+
+    if('IntersectionObserver' in window){
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            animateCount(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      nums.forEach(function(n){ observer.observe(n); });
+    } else {
+      nums.forEach(animateCount);
+    }
+  })();
+</script>
 </body>
 </html>
