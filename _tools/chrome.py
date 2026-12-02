@@ -3,7 +3,7 @@
 # (blog.py copies the header and footer from about.html, so run this first.)
 import re, glob, os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-V = '20261202c'
+V = '20261202d'
 W = 'https://websites.datasparktech.com/'
 DOM = 'https://domain.datasparktech.com/'
 EXT = '<span class="ext" aria-hidden="true">&#8599;</span>'
@@ -50,9 +50,9 @@ FOOTER = f'''<footer>
         <div><h4>Software &amp; AI</h4>
           <a href="services.html">All services</a><a href="services.html#ai">AI &amp; automation</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">How pricing works</a></div>
         <div><h4>Websites</h4>
-          <a href="{W}">Small business websites</a><a href="{W}templates.html">15 website designs</a><a href="{W}free-website.html">Free website (DFW)</a><a href="{W}pricing.html">Website pricing</a></div>
+          <a href="{W}">Small business websites</a><a href="{W}templates.html">15 website designs</a><a href="{W}free-website.html">Free website (DFW)</a><a href="{W}pricing.html">Website pricing</a><a href="{W}online-store.html">Online stores</a><a href="{W}local-seo.html">Local SEO</a><a href="{W}branding.html">Branding kit</a><a href="{W}website-care.html">Website care</a><a href="{W}reseller.html">Reseller program</a></div>
         <div><h4>Domains &amp; Hosting</h4>
-          <a href="{DOM}">Find a domain</a><a href="{DOM}hosting.html">Web hosting &amp; servers</a><a href="{DOM}email.html">Business email</a><a href="{DOM}services.html">SSL &amp; servers</a></div>
+          <a href="{DOM}">Find a domain</a><a href="{DOM}hosting.html">Web hosting &amp; servers</a><a href="{DOM}email.html">Business email</a><a href="{DOM}services.html">SSL &amp; servers</a><a href="{DOM}transfer.html">Transfer a domain</a><a href="{DOM}help.html">Help center</a><a href="{W}status.html">Service status</a></div>
         <div><h4>Company</h4>
           <a href="about.html">About</a><a href="careers.html">Careers</a><a href="faq.html">FAQ</a><a href="blog/">Blog</a><a href="contact.html">Contact</a></div>
       </div>
