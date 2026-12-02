@@ -5,20 +5,20 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 D = 'https://datasparktech.com'
 TODAY = datetime.date.today().isoformat()
 FIX = {
- 'index.html': ('DataSpark Tech LLC | Custom Software, IT Services & AI in Dallas', None),
- 'services.html': ('Services | Custom Software, Cloud & AI | DataSpark Tech LLC', 'Custom software, workflow automation, systems integration, cloud migration and AI features for small and mid-sized businesses. Dallas, TX.'),
- 'portfolio.html': ('Portfolio | Software & Web Projects | DataSpark Tech LLC', None),
+ 'index.html': ('DataSpark Tech LLC | Software, AI, Websites & Hosting in Dallas', 'DataSpark Tech LLC builds custom software and AI tools, websites for local businesses, and the domains, email and hosting they run on. One Dallas team, from first sketch to year three.'),
+ 'services.html': ('Services | Software, AI, Websites, Domains & Hosting | DataSpark Tech LLC', 'Custom software and AI, websites for local businesses, and domains, business email, hosting and servers, all from one Dallas team. See every service and price.'),
+ 'portfolio.html': ('Portfolio | Products, Platforms & Website Designs | DataSpark Tech LLC', 'Products and platforms DataSpark Tech built and runs: MyHealthyGlucose, HRGrove, OrbitCite, our websites and domains platforms, client portal, and 15 website designs.'),
  'about.html': ('About DataSpark Tech LLC | Dallas Software Company', None),
  'contact.html': ('Contact DataSpark Tech LLC | Start a Software Project', None),
- 'pricing.html': ('Pricing | Software Development & IT Services | DataSpark Tech LLC', None),
+ 'pricing.html': ('Pricing | Software, Websites, Domains & Hosting | DataSpark Tech LLC', 'How DataSpark Tech prices custom software, plus clear prices for websites, domains, business email, hosting and servers.'),
 }
 ORG = {'@type': 'Organization', '@id': D + '/#org', 'name': 'DataSpark Tech LLC', 'alternateName': 'DataSpark Tech', 'url': D + '/',
        'logo': {'@type': 'ImageObject', 'url': D + '/assets/img/logo-lockup.png', 'width': 1800, 'height': 520},
        'email': 'connect@datasparktech.com', 'slogan': 'Innovation Through Data',
        'address': {'@type': 'PostalAddress', 'addressLocality': 'Dallas', 'addressRegion': 'TX', 'addressCountry': 'US'},
-       'sameAs': ['https://websites.datasparktech.com/'],
-       'knowsAbout': ['Custom software development', 'Workflow automation', 'Cloud migration', 'Artificial intelligence', 'IT services', 'Website design'],
-       'subOrganization': {'@type': 'ProfessionalService', 'name': 'DataSpark Tech Websites', 'url': 'https://websites.datasparktech.com/', 'description': 'Websites and local SEO for small businesses.'}}
+       'sameAs': ['https://websites.datasparktech.com/', 'https://domain.datasparktech.com/'],
+       'knowsAbout': ['Custom software development', 'Workflow automation', 'Cloud migration', 'Artificial intelligence', 'IT services', 'Website design', 'Domain registration', 'Web hosting', 'Business email'],
+       'subOrganization': [{'@type': 'ProfessionalService', 'name': 'DataSpark Tech Websites', 'url': 'https://websites.datasparktech.com/', 'description': 'Websites and local SEO for small businesses.'}, {'@type': 'ProfessionalService', 'name': 'DataSpark Domains', 'url': 'https://domain.datasparktech.com/', 'description': 'Domain names, business email, web hosting and servers.'}]}
 def strip(x): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', x))).strip()
 pages = sorted(glob.glob('*.html'))
 for f in pages:
