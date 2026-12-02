@@ -293,3 +293,6 @@ footer .logo-text .sub{color:#9C95BE}
 .x-tplgrid .x-tpl{width:auto}
 @media (max-width:900px){.x-tplgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.x-tplgrid{grid-template-columns:1fr}}
+header.site-header .logo-text .word span,footer .logo-text .word span{color:var(--cyan)}
+.x-div-media:has(.x-stack){align-items:center;padding:40px}
+.x-div-media .x-stack{padding:0}
