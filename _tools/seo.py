@@ -16,6 +16,8 @@ FIX = {
  'cookies.html': ('Cookie Policy | DataSpark Tech LLC', 'Which cookies and similar technologies datasparktech.com uses, why we use them, and how you can control or turn them off in your browser.'),
  'accessibility.html': ('Accessibility Statement | DataSpark Tech LLC', 'How DataSpark Tech LLC works to make datasparktech.com usable for everyone, the standards we aim for, and how to tell us about an accessibility problem.'),
  'apply.html': ('Apply for a Job | DataSpark Tech LLC Careers', None),
+ 'packages.html': ('Software Development Packages & Prices | DataSpark Tech', None),
+ 'partners.html': ('Partners & Products: HRGrove, Zielit & More | DataSpark', None),
 }
 ORG = {'@type': 'Organization', '@id': D + '/#org', 'name': 'DataSpark Tech LLC', 'alternateName': 'DataSpark Tech', 'url': D + '/',
        'logo': {'@type': 'ImageObject', 'url': D + '/assets/img/logo-lockup.png', 'width': 1800, 'height': 520},

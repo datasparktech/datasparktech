@@ -3,12 +3,12 @@
 # (blog.py copies the header and footer from about.html, so run this first.)
 import re, glob, os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-V = '20261202d'
+V = '20261205b'
 W = 'https://websites.datasparktech.com/'
 DOM = 'https://domain.datasparktech.com/'
 EXT = '<span class="ext" aria-hidden="true">&#8599;</span>'
-NAV = [('services.html', 'Services'), (W, 'Websites'), (DOM, 'Domains &amp; Hosting'), ('portfolio.html', 'Portfolio'),
-       ('pricing.html', 'Pricing'), ('about.html', 'About'), ('blog/', 'Blog'), ('contact.html', 'Contact')]
+NAV = [('services.html', 'Services'), ('packages.html', 'Packages'), (W, 'Websites'), (DOM, 'Domains'), ('portfolio.html', 'Portfolio'),
+       ('pricing.html', 'Pricing'), ('partners.html', 'Partners'), ('about.html', 'About'), ('contact.html', 'Contact')]
 LOGO = '''<a href="index.html" class="logo-lockup">
       <img class="badge" src="assets/img/badge.svg" alt="" width="40" height="40">
       <span class="logo-text">
@@ -48,7 +48,7 @@ FOOTER = f'''<footer>
       {LOGO}
       <div class="footer-cols">
         <div><h4>Software &amp; AI</h4>
-          <a href="services.html">All services</a><a href="services.html#ai">AI &amp; automation</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">How pricing works</a></div>
+          <a href="services.html">All services</a><a href="packages.html">Packages &amp; prices</a><a href="partners.html">Partners &amp; products</a><a href="services.html#ai">AI &amp; automation</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">How pricing works</a></div>
         <div><h4>Websites</h4>
           <a href="{W}">Small business websites</a><a href="{W}templates.html">15 website designs</a><a href="{W}free-website.html">Free website (DFW)</a><a href="{W}pricing.html">Website pricing</a><a href="{W}online-store.html">Online stores</a><a href="{W}local-seo.html">Local SEO</a><a href="{W}branding.html">Branding kit</a><a href="{W}website-care.html">Website care</a><a href="{W}reseller.html">Reseller program</a></div>
         <div><h4>Domains &amp; Hosting</h4>

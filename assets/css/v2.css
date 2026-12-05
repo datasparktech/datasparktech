@@ -296,3 +296,7 @@ footer .logo-text .sub{color:#9C95BE}
 header.site-header .logo-text .word span,footer .logo-text .word span{color:var(--cyan)}
 .x-div-media:has(.x-stack){align-items:center;padding:40px}
 .x-div-media .x-stack{padding:0}
+/* nav: keep each link on one line now that the menu has 9 items */
+.nav-links a{white-space:nowrap}
+@media (max-width:1240px){.nav-links{gap:18px}.nav-links a{font-size:.9rem}}
+@media (max-width:1060px){.nav-links{display:none}.nav-toggle{display:flex}.nav-cta{margin-left:auto;margin-right:14px}}

@@ -203,8 +203,26 @@ function submitViaWeb3Forms(form, statusEl, accessKey, opts){
   var form = document.getElementById('quoteForm');
   if(!form) return;
   var statusEl = document.getElementById('quoteFormStatus');
+  // Pre-fill from packages.html / partners.html links: ?service=...&package=...
+  var qp = new URLSearchParams(window.location.search), svc = qp.get('service'), pkg = qp.get('package');
+  var sel = document.getElementById('service');
+  if(svc && sel){
+    var o = Array.from(sel.options).find(function(x){ return x.value === svc || x.text === svc; });
+    if(!o){ o = document.createElement('option'); o.text = svc; sel.add(o); }
+    sel.value = o.value || o.text;
+  }
+  var det = document.getElementById('details');
+  if(pkg && det && !det.value){ det.value = 'Package: ' + pkg + '\n\n'; }
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    // Also record the inquiry as a lead in the DataSpark admin dashboard (best effort; the email below always goes out).
+    try {
+      var v = function(n){ var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
+      fetch('https://toptsrkvtjckqjeiplfa.supabase.co/functions/v1/intake', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        source: 'contact', name: v('Name'), email: v('Email'), phone: v('Phone'), business: v('Company'), industry: 'Software project',
+        message: '[Software project' + (v('Service of interest') ? ': ' + v('Service of interest') : '') + '] ' + v('Project details'),
+        details: { division: 'software', site: 'datasparktech.com', service: v('Service of interest'), package: pkg || null, budget: v('Budget range'), timeline: v('Timeline') } }) }).catch(function(){});
+    } catch (err) {}
     submitViaWeb3Forms(form, statusEl, WEB3FORMS_KEY_PROJECTS, {
       successMessage: "Thanks — your project details are on their way to connect@datasparktech.com. We usually reply within one business day."
     });
