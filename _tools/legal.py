@@ -6,9 +6,12 @@ exec(open('_tools/legal_lib.py').read())
 SHELL = open('terms.html').read()
 head, rest = SHELL.split('<main>', 1)
 foot = rest.split('</main>', 1)[1]
-PAGES = [('terms.html', 'terms-of-use', 'Terms of Use'), ('privacy.html', 'privacy', None), ('cookies.html', 'cookies', None), ('msa.html', 'msa', None)]
+PAGES = [('terms.html', 'terms-of-use', 'Terms of Use'), ('privacy.html', 'privacy', None), ('cookies.html', 'cookies', None), ('msa.html', 'msa', None), ('privacy-choices.html', 'privacy-choices', None), ('disclaimer.html', 'disclaimer', None), ('legal.html', None, 'Legal center')]
 for f, key, h1 in PAGES:
-    t, d, lead, secs = DOCS[key]
+    if key is None:
+        t, d, lead, secs = 'Legal center', 'All DataSpark Tech LLC terms, policies and agreements in one place.', 'Every DataSpark Tech LLC term, policy and agreement in one place.', [('all', 'All policies', legal_center_html(MAIN))]
+    else:
+        t, d, lead, secs = DOCS[key]
     h1 = h1 or t
     if key == 'terms-of-use':
         secs = list(secs)
