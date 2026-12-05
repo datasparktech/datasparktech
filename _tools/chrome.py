@@ -3,7 +3,7 @@
 # (blog.py copies the header and footer from about.html, so run this first.)
 import re, glob, os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-V = '20261205b'
+V = '20261205c'
 W = 'https://websites.datasparktech.com/'
 DOM = 'https://domain.datasparktech.com/'
 EXT = '<span class="ext" aria-hidden="true">&#8599;</span>'

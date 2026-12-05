@@ -213,14 +213,19 @@ function submitViaWeb3Forms(form, statusEl, accessKey, opts){
   }
   var det = document.getElementById('details');
   if(pkg && det && !det.value){ det.value = 'Package: ' + pkg + '\n\n'; }
+  var shownAt = Date.now(), sentKey = '';
   form.addEventListener('submit', function(e){
     e.preventDefault();
     // Also record the inquiry as a lead in the DataSpark admin dashboard (best effort; the email below always goes out).
     try {
       var v = function(n){ var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
+      var bot = form.querySelector('[name="botcheck"]'), key = v('Email') + '|' + v('Project details');
+      if (key === sentKey) throw 0; // same inquiry clicked twice: record it once
+      sentKey = key;
       fetch('https://toptsrkvtjckqjeiplfa.supabase.co/functions/v1/intake', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
         source: 'contact', name: v('Name'), email: v('Email'), phone: v('Phone'), business: v('Company'), industry: 'Software project',
         message: '[Software project' + (v('Service of interest') ? ': ' + v('Service of interest') : '') + '] ' + v('Project details'),
+        _hp: bot && bot.checked ? '1' : '', _t: Date.now() - shownAt,
         details: { division: 'software', site: 'datasparktech.com', service: v('Service of interest'), package: pkg || null, budget: v('Budget range'), timeline: v('Timeline') } }) }).catch(function(){});
     } catch (err) {}
     submitViaWeb3Forms(form, statusEl, WEB3FORMS_KEY_PROJECTS, {
