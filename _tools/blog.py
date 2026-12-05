@@ -55,7 +55,7 @@ def load(path):
     slug = os.path.splitext(os.path.basename(path))[0]
     body = md(m.group(2).strip())
     words = len(strip(body).split())
-    return dict(slug=slug, title=meta['title'], desc=meta['description'], date=meta['date'], updated=meta.get('updated', meta['date']),
+    return dict(slug=slug, seo_title=meta.get('seo_title'), title=meta['title'], desc=meta['description'], date=meta['date'], updated=meta.get('updated', meta['date']),
                 body=body, words=words, minutes=max(1, round(words / 230)))
 
 posts = sorted((load(p) for p in glob.glob('_blog/posts/*.md')), key=lambda p: (p['date'], p['title']), reverse=True)
@@ -146,7 +146,7 @@ for p in posts:
            'datePublished': p['date'], 'dateModified': p['updated'], 'wordCount': p['words'], 'inLanguage': 'en-US', 'image': D + '/assets/img/logo-lockup.png',
            'author': {'@type': 'Organization', '@id': D + '/#org', 'name': 'DataSpark Tech LLC', 'url': D + '/about.html'}, 'publisher': {'@id': D + '/#org'}}]
     extra = f'\n<meta property="article:published_time" content="{p["date"]}">\n<meta property="article:modified_time" content="{p["updated"]}">'
-    open(path, 'w', encoding='utf-8').write(page(path, f"{p['title']} | DataSpark Tech Blog" if len(p['title']) < 44 else p['title'], p['desc'], main, ld, 'article', extra))
+    open(path, 'w', encoding='utf-8').write(page(path, p.get('seo_title') or (f"{p['title']} | DataSpark Tech Blog" if len(p['title']) < 44 else p['title']), p['desc'], main, ld, 'article', extra))
 
 items = ''.join(f'''<li><span class="legal-meta"><time datetime="{p['date']}">{nice(p['date'])}</time> &nbsp;&middot;&nbsp; {p['minutes']} min read</span><h2><a href="blog/{p['slug']}.html">{html.escape(p['title'])}</a></h2><p>{html.escape(p['desc'])}</p><a class="more" href="blog/{p['slug']}.html">Read the article</a></li>''' for p in posts)
 main = f'''{STYLE}
@@ -166,7 +166,7 @@ main = f'''{STYLE}
 ld = [ORG, {'@type': 'Blog', '@id': D + '/blog/#blog', 'name': 'DataSpark Tech Blog', 'url': D + '/blog/', 'publisher': {'@id': D + '/#org'},
             'blogPost': [{'@type': 'BlogPosting', 'headline': p['title'], 'url': f"{D}/blog/{p['slug']}.html", 'datePublished': p['date']} for p in posts]},
       {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': D + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': D + '/blog/'}]}]
-open('blog/index.html', 'w', encoding='utf-8').write(page('blog/', 'Blog | Software, Automation & IT Guides | DataSpark Tech LLC', 'Practical guides on custom software, workflow automation, AI, cloud and IT for small and mid-sized businesses.', main, ld))
+open('blog/index.html', 'w', encoding='utf-8').write(page('blog/', 'Software, Automation & IT Guides | DataSpark Tech Blog', 'Practical guides on custom software, workflow automation, AI, cloud and IT for small and mid-sized businesses.', main, ld))
 
 # RSS feed
 rss = ''.join(f'''<item><title>{html.escape(p['title'])}</title><link>{D}/blog/{p['slug']}.html</link><guid>{D}/blog/{p['slug']}.html</guid><pubDate>{datetime.datetime.fromisoformat(p['date']).strftime('%a, %d %b %Y 12:00:00 +0000')}</pubDate><description>{html.escape(p['desc'])}</description></item>''' for p in posts)

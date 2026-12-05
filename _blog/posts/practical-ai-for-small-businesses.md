@@ -1,5 +1,6 @@
 ---
 title: "Practical AI for Small and Mid-Sized Businesses: Where It Helps and Where to Be Careful"
+seo_title: "Practical AI for Small Businesses: Where It Helps"
 description: A grounded look at where AI tools save real time for smaller companies, how to start safely and the risks to manage around data, accuracy and trust.
 date: 2026-11-28
 ---

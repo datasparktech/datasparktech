@@ -5,12 +5,17 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 D = 'https://datasparktech.com'
 TODAY = datetime.date.today().isoformat()
 FIX = {
- 'index.html': ('DataSpark Tech LLC | Software, AI, Websites & Hosting in Dallas', 'DataSpark Tech LLC builds custom software and AI tools, websites for local businesses, and the domains, email and hosting they run on. One Dallas team, from first sketch to year three.'),
- 'services.html': ('Services | Software, AI, Websites, Domains & Hosting | DataSpark Tech LLC', 'Custom software and AI, websites for local businesses, and domains, business email, hosting and servers, all from one Dallas team. See every service and price.'),
- 'portfolio.html': ('Portfolio | Products, Platforms & Website Designs | DataSpark Tech LLC', 'Products and platforms DataSpark Tech built and runs: MyHealthyGlucose, HRGrove, OrbitCite, our websites and domains platforms, client portal, and 15 website designs.'),
+ 'index.html': ('DataSpark Tech | Software, AI, Websites & Hosting, Dallas TX', 'DataSpark Tech LLC builds custom software and AI tools, websites for local businesses, and the domains, email and hosting they run on. One Dallas team.'),
+ 'services.html': ('Software, AI, Website & Hosting Services | DataSpark Tech', 'Custom software and AI, websites for local businesses, and domains, business email, hosting and servers, all from one Dallas team. See every service and price.'),
+ 'portfolio.html': ('Portfolio: Products, Platforms & Website Designs | DataSpark', 'Products and platforms DataSpark Tech built and runs: MyHealthyGlucose, HRGrove, OrbitCite, our websites and domains platforms, and 15 website designs.'),
  'about.html': ('About DataSpark Tech LLC | Dallas Software Company', None),
  'contact.html': ('Contact DataSpark Tech LLC | Start a Software Project', None),
- 'pricing.html': ('Pricing | Software, Websites, Domains & Hosting | DataSpark Tech LLC', 'How DataSpark Tech prices custom software, plus clear prices for websites, domains, business email, hosting and servers.'),
+ 'pricing.html': ('Pricing: Software, Websites, Domains & Hosting | DataSpark', 'How DataSpark Tech prices custom software, plus clear prices for websites, domains, business email, hosting and servers.'),
+ 'faq.html': ('FAQ: Software, Websites & Hosting | DataSpark Tech LLC', None),
+ 'careers.html': ('Careers at DataSpark Tech LLC | Remote Engineering Jobs', 'Join DataSpark Tech LLC, a Dallas software company with a distributed team of engineers across the US and India. See open roles and how to apply.'),
+ 'cookies.html': ('Cookie Policy | DataSpark Tech LLC', 'Which cookies and similar technologies datasparktech.com uses, why we use them, and how you can control or turn them off in your browser.'),
+ 'accessibility.html': ('Accessibility Statement | DataSpark Tech LLC', 'How DataSpark Tech LLC works to make datasparktech.com usable for everyone, the standards we aim for, and how to tell us about an accessibility problem.'),
+ 'apply.html': ('Apply for a Job | DataSpark Tech LLC Careers', None),
 }
 ORG = {'@type': 'Organization', '@id': D + '/#org', 'name': 'DataSpark Tech LLC', 'alternateName': 'DataSpark Tech', 'url': D + '/',
        'logo': {'@type': 'ImageObject', 'url': D + '/assets/img/logo-lockup.png', 'width': 1800, 'height': 520},
