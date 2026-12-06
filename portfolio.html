@@ -99,6 +99,13 @@
   .duv-cols h4{ margin:0 0 6px; font-size:15px; }
   .duv-cols ul{ list-style:disc; margin:0; padding-left:18px; font-size:14.5px; line-height:1.6; }
   @media (max-width:820px){ .duv-cols{ grid-template-columns:1fr; } }
+  .duv-shot{ display:block; margin:24px 26px 0; border:1px solid var(--paper-line); border-radius:14px; overflow:hidden; background:#0d0b1f; box-shadow:0 14px 40px rgba(13,11,31,.14); transition:transform .25s ease, box-shadow .25s ease; }
+  .duv-shot:hover{ transform:translateY(-3px); box-shadow:0 22px 50px rgba(59,31,135,.22); }
+  .duv-shot .bar{ display:flex; align-items:center; gap:6px; padding:9px 12px; background:#1b1830; }
+  .duv-shot .bar i{ width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.25); }
+  .duv-shot .bar span{ margin-left:10px; font-family:var(--mono); font-size:11px; color:rgba(255,255,255,.6); }
+  .duv-shot img{ display:block; width:100%; height:auto; }
+  .duv-shot-cap{ margin:8px 26px 0; font-size:12.5px; color:var(--muted); }
   .product-banner::after{ content:""; position:absolute; right:-40px; top:-40px; width:170px; height:170px; border-radius:50%; background:rgba(255,255,255,.12); }
   .product-banner .pb-row{ position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .product-banner .pb-icon{ width:52px; height:52px; border-radius:15px; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
@@ -245,6 +252,11 @@
           <h3>DUV Collections</h3>
           <p class="pb-tag">A complete e-commerce and order management system for a Texas retailer.</p>
         </div>
+        <a class="duv-shot" href="https://duvcollections.com" target="_blank" rel="noopener" aria-label="Open the live DUV Collections store">
+          <div class="bar"><i></i><i></i><i></i><span>duvcollections.com</span></div>
+          <img src="assets/img/shots/duvcollections.jpg" alt="DUV Collections home page: storefront with product categories, search and cart" loading="lazy" width="1200" height="538">
+        </a>
+        <p class="duv-shot-cap">The live store home page, as customers see it today.</p>
         <div class="product-body">
           <p>A full online store plus the back office that runs it. DUV Collections sells printing supplies, jewelry, men's accessories and eyewear, and offers custom sublimation and DTF printing. We built the storefront, checkout and shipping, and a staff system that handles every order from payment to delivery, with stock, accounting and customer records in one place.</p>
           <div class="duv-cols">
