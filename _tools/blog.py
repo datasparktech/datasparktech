@@ -174,3 +174,5 @@ open('blog/feed.xml', 'w', encoding='utf-8').write(f'<?xml version="1.0" encodin
 
 subprocess.run([sys.executable, '_tools/seo.py'], check=True)  # refresh sitemap with the blog pages
 print('Blog:', len(posts), 'articles ->', 'blog/')
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'links.py')).read())
+print('Home links fixed in', fix_home_links(os.getcwd()), 'pages')

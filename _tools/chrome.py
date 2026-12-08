@@ -86,3 +86,5 @@ for f in sorted(glob.glob('*.html')):
     s = s.replace(f'<a href="{f}">', f'<a href="{f}" class="active">', 2) if f != 'index.html' else s
     open(f, 'w').write(s)
 print('chrome updated')
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'links.py')).read())
+print('Home links fixed in', fix_home_links(os.getcwd()), 'pages')
